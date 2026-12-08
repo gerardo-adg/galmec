@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo-dark.png';
 import { business, services, cities } from '../data/site';
 const path = Astro.url.pathname;
 const primary = services.filter((s) => s.primary);
@@ -16,7 +16,7 @@ const more = services.filter((s) => !s.primary);
 <header class="hdr" id="hdr">
   <div class="wrap bar">
     <a href="/" class="logo" aria-label="Galmec Engineering home">
-      <Image src={logo} alt="Galmec Engineering" width={232} loading="eager" />
+      <Image src={logo} alt="Galmec Engineering" width={232} densities={[1, 2, 3]} quality={95} loading="eager" />
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
@@ -69,22 +69,23 @@ const more = services.filter((s) => !s.primary);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.show').forEach((d) => d.classList.remove('show')); });
 </script>
 <style>
-  .topbar{background:#05070a;color:var(--dmute);font-size:14px}
+  .topbar{background:var(--blue);color:#e6eeff;font-size:14px}
+  .tb .lic{color:#fff;opacity:.85}
   .tb{display:flex;gap:28px;align-items:center;min-height:38px}
   .tb a{margin-left:auto;color:#fff;font-weight:600;text-decoration:none}
-  .hdr{position:sticky;top:0;z-index:30;background:var(--dark);color:#fff;border-bottom:1px solid var(--dline);transition:box-shadow .3s}
-  .hdr.s{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hdr{position:sticky;top:0;z-index:30;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+  .hdr.s{box-shadow:0 8px 24px rgba(14,17,22,.1)}
   .bar{display:flex;align-items:center;gap:28px;min-height:84px;transition:min-height .3s}
   .hdr.s .bar{min-height:70px}
   .logo img{width:200px;height:auto}
   .nav{margin-left:auto;display:flex;align-items:center}
   .nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
   .nav li{position:relative;display:flex;align-items:center}
-  .nav li>a{display:block;padding:12px 14px;text-decoration:none;font-weight:500;color:#dfe4ea}
-  .nav li>a:hover,.nav li>a[aria-current]{color:#fff}
+  .nav li>a{display:block;padding:12px 14px;text-decoration:none;font-weight:500;color:#2a313b}
+  .nav li>a:hover,.nav li>a[aria-current]{color:var(--blue)}
   .nav li>a[aria-current]{box-shadow:inset 0 -2px 0 var(--blue)}
-  .ddb{background:none;border:0;color:#9aa4b1;cursor:pointer;padding:8px 6px 8px 0;margin-left:-8px;min-height:44px}
-  .panel{position:absolute;top:100%;left:-12px;display:none;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;color:var(--ink);border-radius:8px;padding:24px;width:min(760px,90vw);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .ddb{background:none;border:0;color:#6b7480;cursor:pointer;padding:8px 6px 8px 0;margin-left:-8px;min-height:44px}
+  .panel{position:absolute;top:100%;left:-12px;display:none;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:24px;width:min(760px,90vw);box-shadow:0 24px 60px rgba(14,17,22,.16)}
   .panel.areas{grid-template-columns:1fr 1fr;width:360px;gap:2px 16px}
   .dd:hover .panel,.dd:focus-within .panel,.dd.show .panel{display:grid}
   .panel a{display:block;padding:9px 10px;border-radius:6px;text-decoration:none}
@@ -96,24 +97,24 @@ const more = services.filter((s) => !s.primary);
   .panel .all{color:var(--blue);font-weight:600}
   .nav-cta{display:none}
   .burger{display:none;margin-left:auto;background:none;border:0;width:48px;height:48px;cursor:pointer;padding:12px}
-  .burger span{display:block;height:2px;background:#fff;margin:5px 0;transition:transform .3s,opacity .3s}
+  .burger span{display:block;height:2px;background:var(--ink);margin:5px 0;transition:transform .3s,opacity .3s}
   .hdr.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .hdr.open .burger span:nth-child(2){opacity:0}
   .hdr.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   @media (max-width:1100px){
     .cta{display:none}
     .burger{display:block}
-    .nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);background:var(--dark);flex-direction:column;align-items:stretch;padding:12px max(4vw,18px) 120px;overflow:auto;display:none}
+    .nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);background:#fff;flex-direction:column;align-items:stretch;padding:12px max(4vw,18px) 120px;overflow:auto;display:none}
     .hdr.open .nav{display:flex}
     .nav ul{flex-direction:column;gap:0}
-    .nav li{flex-wrap:wrap;border-bottom:1px solid var(--dline)}
+    .nav li{flex-wrap:wrap;border-bottom:1px solid var(--line)}
     .nav li>a{flex:1;padding:16px 0;font-size:19px}
     .ddb{padding:14px;margin:0}
-    .panel,.panel.areas{position:static;width:100%;box-shadow:none;grid-template-columns:1fr;background:transparent;color:#fff;padding:0 0 12px}
+    .panel,.panel.areas{position:static;width:100%;box-shadow:none;border:0;grid-template-columns:1fr;background:transparent;color:var(--ink);padding:0 0 12px}
     .dd:hover .panel,.dd:focus-within .panel{display:none}
     .dd.show .panel{display:grid}
-    .panel a:hover{background:rgba(255,255,255,.05)}
-    .panel span{color:var(--dmute)}
+    .panel a:hover{background:var(--soft)}
+    .panel span{color:var(--mute)}
     .panel .side{border:0;padding:0}
     .nav-cta{display:flex;margin-top:24px}
   }

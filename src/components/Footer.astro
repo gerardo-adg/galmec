@@ -7,7 +7,7 @@ const year = new Date().getFullYear();
 <footer class="ft">
   <div class="wrap grid">
     <div class="brand">
-      <Image src={logo} alt="Galmec Engineering" width={220} loading="lazy" />
+      <Image src={logo} alt="Galmec Engineering" width={220} densities={[1, 2, 3]} quality={95} loading="lazy" />
       <p>Concrete contractor serving {business.serviceArea}.</p>
       <p class="contact">
         <a href={business.phoneHref}>{business.phone}</a><br />
