@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { business } from '../data/site';
-interface Props { img: ImageMetadata; alt: string; eyebrow?: string; title: string; lede?: string; crumbs?: [string, string][]; note?: string }
-const { img, alt, eyebrow, title, lede, crumbs = [], note } = Astro.props;
+interface Props { img: ImageMetadata; alt: string; eyebrow?: string; place?: string; title: string; lede?: string; crumbs?: [string, string][]; note?: string }
+const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note } = Astro.props;
 ---
 <section class="ph">
   <Image src={img} alt={alt} widths={[640, 1024, 1600]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
@@ -13,7 +13,7 @@ const { img, alt, eyebrow, title, lede, crumbs = [], note } = Astro.props;
         {crumbs.map(([n, h], i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{n}</span> : <a href={h}>{n}</a>}</li>)}
       </ol></nav>
     )}
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <p class="ver"><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>Licensed Class A<span class="sep" aria-hidden="true"></span>{place}</p>
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <div class="row">
@@ -30,10 +30,12 @@ const { img, alt, eyebrow, title, lede, crumbs = [], note } = Astro.props;
   .in{padding-top:clamp(64px,10vw,120px);padding-bottom:clamp(64px,10vw,120px)}
   h1{max-width:18ch;font-size:clamp(32px,4.4vw,58px)}
   .lede{color:#cfd6de;margin:20px 0 30px}
-  .eyebrow{color:#6d9dff}
+  .ver{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 20px;color:#e6ecf3;font:500 15px var(--body)}
+  .chk{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(31,107,255,.25)}
+  .sep{width:1px;height:14px;background:rgba(255,255,255,.35)}
   .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;font-size:14px;color:#aab3bf}
   .crumbs li+li::before{content:"/";margin-right:8px;opacity:.5}
   .crumbs a{text-decoration:none}.crumbs a:hover{color:#fff}
   .note{font-size:13px;color:#8a94a1;margin-top:18px}
-  @media (max-width:760px){.in{text-align:center}h1{margin-inline:auto}.lede{margin-inline:auto}.row,.crumbs ol{justify-content:center}.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
+  @media (max-width:760px){.in{text-align:center}h1{margin-inline:auto}.lede{margin-inline:auto}.row,.crumbs ol,.ver{justify-content:center}.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
 </style>

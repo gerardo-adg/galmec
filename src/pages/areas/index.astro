@@ -8,7 +8,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
   { '@type': 'ListItem', position: 2, name: 'Service Areas', item: new URL('/areas/', Astro.site).href }] }];
 ---
 <Base title="Service Areas | Concrete Contractor in Sacramento & Northern California" description={`Galmec Engineering pours concrete driveways, patios, steps, sidewalks and foundations in ${cities.map((c) => c.name).join(', ')} and across Northern California.`} schema={schema}>
-  <PageHero img={photos.flatwork} alt="Residential concrete flatwork by Galmec Engineering" eyebrow="Service areas" title="Where we work" lede={`Based in Sacramento and working in ${business.serviceArea.replace('Sacramento and ', '')}.`} crumbs={[['Service Areas', '/areas/']]} />
+  <PageHero img={photos.flatwork} alt="Residential concrete flatwork by Galmec Engineering" place="Northern California" title="Where we work" lede={`Based in Sacramento and working in ${business.serviceArea.replace('Sacramento and ', '')}.`} crumbs={[['Service Areas', '/areas/']]} />
   <section class="band">
     <div class="wrap">
       <ul class="cities">
