@@ -80,7 +80,7 @@ const schema = [
       <div class="head-row rv"><div><p class="eyebrow">Service areas</p><h2>{s.name} near you</h2></div></div>
       <ul class="areas rv">{cities.map((c) => <li><a href={`/areas/${c.slug}/`}>{s.name} in {c.name}</a></li>)}</ul>
       <div class="head-row rv" style="margin-top:72px"><div><p class="eyebrow">More concrete services</p><h2>Other work we do</h2></div><a class="btn p" href="/services/">All services</a></div>
-      <ServiceGrid items={others} />
+      <ServiceGrid items={others} numbered={false} />
     </div>
   </section>
 

@@ -4,7 +4,7 @@ import heroDesk from '../assets/hero/hero-desktop-hillside-concrete-stairs.webp'
 import heroMob from '../assets/hero/hero-mobile-hillside-concrete-stairs.webp';
 import Base from '../layouts/Base.astro';
 import TrustStrip from '../components/TrustStrip.astro';
-import ServiceSlider from '../components/ServiceSlider.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
 import WorkGrid from '../components/WorkGrid.astro';
 import Process from '../components/Process.astro';
 import Faq from '../components/Faq.astro';
@@ -80,7 +80,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
         </div>
         <a class="btn o" href="/services/">All services</a>
       </div>
-      <ServiceSlider />
+      <ServiceGrid items={services.filter((s) => s.primary)} />
     </div>
   </section>
 
