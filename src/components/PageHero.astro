@@ -35,5 +35,5 @@ const { img, alt, eyebrow, title, lede, crumbs = [], note } = Astro.props;
   .crumbs li+li::before{content:"/";margin-right:8px;opacity:.5}
   .crumbs a{text-decoration:none}.crumbs a:hover{color:#fff}
   .note{font-size:13px;color:#8a94a1;margin-top:18px}
-  @media (max-width:760px){.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
+  @media (max-width:760px){.in{text-align:center}h1{margin-inline:auto}.lede{margin-inline:auto}.row,.crumbs ol{justify-content:center}.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
 </style>
