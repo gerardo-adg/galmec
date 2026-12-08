@@ -20,7 +20,7 @@ const { items, title = 'Common questions' } = Astro.props;
   .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,80px)}
   details{border-bottom:1px solid var(--line)}
   details:first-child{border-top:1px solid var(--line)}
-  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 clamp(18px,1.6vw,21px) var(--body);min-height:44px}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 clamp(17px,1.4vw,19px) var(--body);min-height:44px}
   summary::-webkit-details-marker{display:none}
   summary span{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s,background .3s}
   summary span::before,summary span::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
