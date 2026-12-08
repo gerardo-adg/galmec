@@ -1,0 +1,57 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { work as allWork, type Work } from '../data/site';
+interface Props { items?: Work[] }
+const { items = allWork } = Astro.props;
+const large = await Promise.all(items.map((w) => getImage({ src: w.img, width: 1400, format: 'webp' })));
+---
+<div class="gal">
+  {items.map((w, i) => (
+    <figure class="rv">
+      <button type="button" data-full={large[i].src} data-cap={w.title} data-alt={w.alt} aria-label={`Open photo: ${w.title}`}>
+        <Image src={w.img} alt={`${w.alt}, built by Galmec Engineering`} widths={[480, 800]} sizes="(max-width:760px) 100vw, 40vw" loading="lazy" />
+      </button>
+      <figcaption>{w.title}</figcaption>
+    </figure>
+  ))}
+</div>
+<dialog class="lb" id="lb" aria-label="Project photo">
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <button class="x" type="button" aria-label="Close">×</button>
+  <button class="pv" type="button" aria-label="Previous photo">‹</button>
+  <button class="nx" type="button" aria-label="Next photo">›</button>
+</dialog>
+<script>
+  const lb = document.getElementById('lb') as HTMLDialogElement;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.gal button[data-full]')];
+  const img = lb.querySelector('img')!, cap = lb.querySelector('figcaption')!;
+  let i = 0;
+  const show = (n: number) => { i = (n + btns.length) % btns.length; const b = btns[i]; img.src = b.dataset.full!; img.alt = b.dataset.alt!; cap.textContent = b.dataset.cap!; if (!lb.open) lb.showModal(); };
+  btns.forEach((b, n) => b.addEventListener('click', () => show(n)));
+  lb.querySelector('.x')!.addEventListener('click', () => lb.close());
+  lb.querySelector('.nx')!.addEventListener('click', () => show(i + 1));
+  lb.querySelector('.pv')!.addEventListener('click', () => show(i - 1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+</script>
+<style>
+  .gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:minmax(240px,auto);gap:16px}
+  figure{margin:0;position:relative;border-radius:8px;overflow:hidden;background:#dfe3e8}
+  figure:first-child{grid-row:span 2}
+  figure:nth-child(4){grid-column:2/4}
+  button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+  button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+  img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  figure:nth-child(4) img{max-height:360px;object-position:50% 70%}
+  figure:hover img{transform:scale(1.05)}
+  figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 14px;color:#fff;font:600 17px var(--body);background:linear-gradient(transparent,rgba(5,7,10,.85));pointer-events:none}
+  .lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+  .lb::backdrop{background:rgba(4,5,7,.94)}
+  .lb[open]{display:grid;place-items:center}
+  .lb figure{background:none;border-radius:0;overflow:visible}
+  .lb img{max-width:min(92vw,1200px);max-height:82vh;width:auto;height:auto;object-fit:contain;border-radius:6px;transform:none!important}
+  .lb figcaption{position:static;background:none;text-align:center;padding:12px 0 0}
+  .lb button{all:unset;position:fixed;width:52px;height:52px;border-radius:50%;background:#12161c;border:1px solid #3a4350;color:#fff;font-size:26px;display:grid;place-items:center;cursor:pointer}
+  .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:calc(50% - 26px)}.lb .nx{right:18px;top:calc(50% - 26px)}
+  @media (max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(180px,auto)}figure:first-child{grid-row:auto;grid-column:1/-1}figure:first-child img{max-height:440px}figure:nth-child(4){grid-column:1/-1}}
+</style>

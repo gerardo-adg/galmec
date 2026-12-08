@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { business, services, cities, faqs as generalFaqs, type Service } from '../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const url = new URL(`/${s.slug}/`, Astro.site).href;
+const faqItems: [string, string][] = [...s.faqs, generalFaqs[0], generalFaqs[4]];
+const others = services.filter((o) => o.slug !== s.slug && o.primary).slice(0, 3);
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, url,
+    description: s.description,
+    provider: { '@id': new URL('/', Astro.site).href + '#business' },
+    areaServed: [...cities.map((c) => ({ '@type': 'City', name: c.name })), { '@type': 'AdministrativeArea', name: 'Northern California' }],
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqItems.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={`${s.title} | Galmec Engineering`} description={s.description} ogImage={s.img} schema={schema}>
+  <PageHero img={s.img} alt={s.imgAlt} eyebrow={s.primary ? 'Concrete services' : 'Site work & paving'} title={s.h1} lede={s.short} crumbs={[['Services', '/services/'], [s.name, `/${s.slug}/`]]} />
+
+  <section class="band">
+    <div class="wrap sv">
+      <div class="body rv">
+        {s.intro.map((p, i) => <p class={i === 0 ? 'big' : ''}>{p}</p>)}
+        <h2>What's included</h2>
+        <ul class="inc">{s.includes.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <aside class="side rv">
+        <div class="pic"><Image src={s.img} alt={s.imgAlt} widths={[400, 700]} sizes="(max-width:900px) 100vw, 400px" loading="lazy" /></div>
+        <div class="box">
+          <h2>Get a {s.name.toLowerCase()} estimate</h2>
+          <p>Tell us where the project is and what you need. We'll set up a site visit.</p>
+          <a class="btn p" href="/contact/">Request an estimate</a>
+          <a class="tel" href={business.phoneHref}>or call {business.phone}</a>
+          <p class="lic">CA Class A Lic. #{business.license}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">How we work</p><h2>Our process</h2></div></div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Recent projects</p><h2>Concrete work by Galmec</h2></div><a class="btn p" href="/our-work/">See all projects</a></div>
+      <WorkGrid />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><Faq items={faqItems} title={`${s.name} questions`} /></div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Service areas</p><h2>{s.name} near you</h2></div></div>
+      <ul class="areas rv">{cities.map((c) => <li><a href={`/areas/${c.slug}/`}>{s.name} in {c.name}</a></li>)}</ul>
+      <div class="head-row rv" style="margin-top:72px"><div><p class="eyebrow">More concrete services</p><h2>Other work we do</h2></div><a class="btn p" href="/services/">All services</a></div>
+      <ServiceGrid items={others} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .sv{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+  .body p{color:var(--mute);max-width:64ch}
+  .body .big{font-size:clamp(19px,1.6vw,22px);color:var(--ink);line-height:1.5}
+  .body h2{font-size:clamp(28px,3vw,38px);margin:40px 0 20px}
+  .inc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .inc li{background:var(--soft);border-radius:6px;padding:14px 16px 14px 44px;position:relative;font-weight:500}
+  .inc li::before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/13px no-repeat}
+  .side{position:sticky;top:110px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .pic{aspect-ratio:4/3;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+  .box{padding:26px}
+  .box h2{font-size:28px;margin-bottom:10px}
+  .box p{color:var(--mute);font-size:16px}
+  .box .btn{width:100%}
+  .tel{display:block;text-align:center;margin-top:12px;font-weight:600;text-decoration:none}
+  .lic{font-size:13px!important;text-align:center;margin:12px 0 0}
+  .areas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+  .areas a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;text-decoration:none;font-weight:500}
+  .areas a:hover{border-color:var(--blue);color:var(--blue)}
+  @media (max-width:900px){.sv{grid-template-columns:1fr}.side{position:static}}
+  @media (max-width:520px){.inc{grid-template-columns:1fr}}
+</style>

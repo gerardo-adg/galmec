@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { photos } from '../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: 'Our Work', item: new URL('/our-work/', Astro.site).href }] }];
+---
+<Base title="Our Concrete Work | Galmec Engineering, Sacramento" description="Photos of concrete driveways, flatwork, steps and hillside stairs built by Galmec Engineering in the Sacramento area." ogImage={photos.stairs} schema={schema}>
+  <PageHero img={photos.entry} alt="Concrete front entry steps by Galmec Engineering" eyebrow="Our work" title="Recent Concrete Projects" lede="Real jobs by the Galmec crew: driveways, flatwork, steps and stairs around Sacramento." crumbs={[['Our Work', '/our-work/']]} />
+  <section class="band">
+    <div class="wrap">
+      <WorkGrid />
+      <p class="lede" style="margin-top:32px">Click any photo to see it full size. More projects are added as jobs wrap up.</p>
+    </div>
+  </section>
+  <CtaBand title="Want results like these?" />
+</Base>

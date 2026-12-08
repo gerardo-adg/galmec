@@ -1,0 +1,103 @@
+---
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import logoImg from '../assets/logo.png';
+import { business, cities, services, photos } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: ImageMetadata;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, ogImage = photos.stairs, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site).href;
+const logoUrl = new URL((await getImage({ src: logoImg, format: 'png' })).src, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  '@id': siteUrl + '#business',
+  name: business.name,
+  url: siteUrl,
+  logo: logoUrl,
+  image: ogUrl,
+  telephone: business.phoneE164,
+  email: business.email,
+  description: 'Sacramento concrete contractor for driveways, patios, flatwork, steps and stairs, sidewalks, curb and gutter, foundations and commercial concrete, plus asphalt paving, grading and excavation.',
+  address: { '@type': 'PostalAddress', addressLocality: business.city, addressRegion: business.region, addressCountry: 'US' },
+  areaServed: [...cities.map((c) => ({ '@type': 'City', name: c.name })), { '@type': 'AdministrativeArea', name: 'Northern California' }],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: business.licenseClass,
+    identifier: business.license,
+    recognizedBy: { '@type': 'GovernmentOrganization', name: 'Contractors State License Board', url: 'https://www.cslb.ca.gov/' },
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Concrete and site work services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: new URL(`/${s.slug}/`, Astro.site).href } })),
+  },
+};
+const allSchema = [businessSchema, ...schema];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0a0d11" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={business.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+  {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <Header />
+  <main id="main"><slot /></main>
+  <Footer />
+  <div class="mbar" aria-label="Quick contact">
+    <a href={business.phoneHref}>Call {business.phone}</a>
+    <a href="/contact/" class="est">Get an estimate</a>
+  </div>
+  <script>
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  </script>
+  <style>
+    .skip{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;color:#000;padding:10px 14px;border-radius:4px}
+    .skip:focus{left:8px}
+    .mbar{display:none}
+    @media (max-width:760px){
+      body{padding-bottom:64px}
+      .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--dark);border-top:1px solid var(--dline);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+      .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:var(--r);font:600 15px var(--body);text-decoration:none;color:#fff;border:1px solid #39424e}
+      .mbar a.est{background:var(--blue);border-color:var(--blue)}
+    }
+  </style>
+</body>
+</html>

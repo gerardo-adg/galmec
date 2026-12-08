@@ -1,0 +1,70 @@
+---
+import { business, services, cities } from '../data/site';
+interface Props { preset?: string; city?: string }
+const { preset, city } = Astro.props;
+---
+<form class="ef" name="estimate" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website">
+  <input type="hidden" name="form-name" value="estimate" />
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+  <div class="f"><label for="ef-name">Name</label><input id="ef-name" name="name" autocomplete="name" required /></div>
+  <div class="f"><label for="ef-phone">Phone</label><input id="ef-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+  <div class="f"><label for="ef-email">Email <span>(optional)</span></label><input id="ef-email" name="email" type="email" autocomplete="email" /></div>
+  <div class="f"><label for="ef-city">Project city</label>
+    <input id="ef-city" name="city" list="ef-cities" value={city} placeholder="e.g. Elk Grove" />
+    <datalist id="ef-cities">{cities.map((c) => <option value={c.name} />)}</datalist>
+  </div>
+  <div class="f full"><span class="lab">Project type</span>
+    <div class="chips" role="group" aria-label="Project type">
+      {services.map((s) => <label class="chip"><input type="checkbox" name="project_type" value={s.name} checked={preset === s.slug} /><span>{s.name}</span></label>)}
+      <label class="chip"><input type="checkbox" name="project_type" value="Other" /><span>Other</span></label>
+    </div>
+  </div>
+  <div class="f full"><label for="ef-details">Project details</label><textarea id="ef-details" name="details" rows="4" placeholder="What needs to be built or replaced, rough size, and timing"></textarea></div>
+  <div class="f full sub">
+    <button class="btn p" type="submit">Send my project</button>
+    <span>Or call <a href={business.phoneHref}>{business.phone}</a></span>
+  </div>
+  <p class="msg" role="status" aria-live="polite"></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.ef').forEach((f) => {
+    const msg = f.querySelector('.msg') as HTMLElement;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const body = new URLSearchParams(new FormData(f) as unknown as Record<string, string>).toString();
+        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        if (!r.ok) throw new Error(String(r.status));
+        f.reset();
+        msg.className = 'msg ok';
+        msg.textContent = 'Thanks! Your project details were sent. We will call you back soon.';
+      } catch {
+        msg.className = 'msg err';
+        msg.textContent = 'Your request could not be sent from here. Please call (916) 694-7304 or email mannygalan.paving@icloud.com.';
+      } finally { btn.disabled = false; btn.textContent = 'Send my project'; }
+    });
+  });
+</script>
+<style>
+  .ef{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;color:var(--ink);border-radius:10px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px rgba(0,0,0,.18)}
+  .full{grid-column:1/-1}
+  label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+  label span{font-weight:400;color:var(--mute)}
+  input:not([type=checkbox]),textarea{width:100%;font:16px var(--body);border:1px solid #cfd5dc;border-radius:6px;padding:12px 14px;min-height:50px;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,107,255,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{margin:0;cursor:pointer;font-weight:500}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid #cfd5dc;border-radius:999px;font-size:15px;transition:.2s}
+  .chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+  .sub{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .sub span{color:var(--mute)}.sub a{color:var(--ink);font-weight:600}
+  .msg{grid-column:1/-1;margin:0;font-weight:500}
+  .msg.ok{color:#137a3a}.msg.err{color:#b3261e}
+  .hp{position:absolute;left:-9999px}
+  @media (max-width:560px){.ef{grid-template-columns:1fr}}
+</style>

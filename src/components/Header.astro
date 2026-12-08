@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { business, services, cities } from '../data/site';
+const path = Astro.url.pathname;
+const primary = services.filter((s) => s.primary);
+const more = services.filter((s) => !s.primary);
+---
+<div class="topbar">
+  <div class="wrap tb">
+    <span>Serving {business.city} &amp; Northern California</span>
+    <span class="lic">CA Class A Lic. #{business.license}</span>
+    <a href={business.phoneHref}>{business.phone}</a>
+  </div>
+</div>
+<header class="hdr" id="hdr">
+  <div class="wrap bar">
+    <a href="/" class="logo" aria-label="Galmec Engineering home">
+      <Image src={logo} alt="Galmec Engineering" width={232} loading="eager" />
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li class="dd">
+          <a href="/services/" aria-current={path.startsWith('/services') ? 'page' : undefined}>Concrete Services</a>
+          <button class="ddb" aria-expanded="false" aria-label="Show services"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="panel">
+            <div>
+              <p class="pt">Concrete</p>
+              {primary.map((s) => <a href={`/${s.slug}/`}><b>{s.name}</b><span>{s.short}</span></a>)}
+            </div>
+            <div class="side">
+              <p class="pt">Also from our crew</p>
+              {more.map((s) => <a href={`/${s.slug}/`}><b>{s.name}</b><span>{s.short}</span></a>)}
+              <a class="all" href="/services/">All services →</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/our-work/" aria-current={path.startsWith('/our-work') ? 'page' : undefined}>Our Work</a></li>
+        <li class="dd">
+          <a href="/areas/" aria-current={path.startsWith('/areas') ? 'page' : undefined}>Service Areas</a>
+          <button class="ddb" aria-expanded="false" aria-label="Show service areas"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="panel areas">
+            {cities.map((c) => <a href={`/areas/${c.slug}/`}><b>{c.name}</b></a>)}
+          </div>
+        </li>
+        <li><a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a></li>
+        <li><a href="/contact/" aria-current={path.startsWith('/contact') ? 'page' : undefined}>Contact</a></li>
+      </ul>
+      <a class="btn p nav-cta" href="/contact/">Get an estimate</a>
+    </nav>
+    <a class="btn p cta" href="/contact/">Get an estimate</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<script>
+  const hdr = document.getElementById('hdr')!;
+  const burger = document.getElementById('burger')!;
+  const onScroll = () => hdr.classList.toggle('s', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  burger.addEventListener('click', () => {
+    const open = hdr.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  document.querySelectorAll<HTMLButtonElement>('.ddb').forEach((b) => b.addEventListener('click', () => {
+    const li = b.parentElement!; const o = li.classList.toggle('show'); b.setAttribute('aria-expanded', String(o));
+  }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.dd.show').forEach((d) => d.classList.remove('show')); });
+</script>
+<style>
+  .topbar{background:#05070a;color:var(--dmute);font-size:14px}
+  .tb{display:flex;gap:28px;align-items:center;min-height:38px}
+  .tb a{margin-left:auto;color:#fff;font-weight:600;text-decoration:none}
+  .hdr{position:sticky;top:0;z-index:30;background:var(--dark);color:#fff;border-bottom:1px solid var(--dline);transition:box-shadow .3s}
+  .hdr.s{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .bar{display:flex;align-items:center;gap:28px;min-height:84px;transition:min-height .3s}
+  .hdr.s .bar{min-height:70px}
+  .logo img{width:200px;height:auto}
+  .nav{margin-left:auto;display:flex;align-items:center}
+  .nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+  .nav li{position:relative;display:flex;align-items:center}
+  .nav li>a{display:block;padding:12px 14px;text-decoration:none;font-weight:500;color:#dfe4ea}
+  .nav li>a:hover,.nav li>a[aria-current]{color:#fff}
+  .nav li>a[aria-current]{box-shadow:inset 0 -2px 0 var(--blue)}
+  .ddb{background:none;border:0;color:#9aa4b1;cursor:pointer;padding:8px 6px 8px 0;margin-left:-8px;min-height:44px}
+  .panel{position:absolute;top:100%;left:-12px;display:none;grid-template-columns:1.3fr 1fr;gap:28px;background:#fff;color:var(--ink);border-radius:8px;padding:24px;width:min(760px,90vw);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .panel.areas{grid-template-columns:1fr 1fr;width:360px;gap:2px 16px}
+  .dd:hover .panel,.dd:focus-within .panel,.dd.show .panel{display:grid}
+  .panel a{display:block;padding:9px 10px;border-radius:6px;text-decoration:none}
+  .panel a:hover{background:var(--soft)}
+  .panel b{display:block;font-weight:600}
+  .panel span{display:block;font-size:14px;color:var(--mute);line-height:1.4}
+  .panel .pt{font:600 13px var(--body);color:var(--blue);margin:0 10px 6px}
+  .panel .side{border-left:1px solid var(--line);padding-left:20px}
+  .panel .all{color:var(--blue);font-weight:600}
+  .nav-cta{display:none}
+  .burger{display:none;margin-left:auto;background:none;border:0;width:48px;height:48px;cursor:pointer;padding:12px}
+  .burger span{display:block;height:2px;background:#fff;margin:5px 0;transition:transform .3s,opacity .3s}
+  .hdr.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hdr.open .burger span:nth-child(2){opacity:0}
+  .hdr.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:1100px){
+    .cta{display:none}
+    .burger{display:block}
+    .nav{position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);background:var(--dark);flex-direction:column;align-items:stretch;padding:12px max(4vw,18px) 120px;overflow:auto;display:none}
+    .hdr.open .nav{display:flex}
+    .nav ul{flex-direction:column;gap:0}
+    .nav li{flex-wrap:wrap;border-bottom:1px solid var(--dline)}
+    .nav li>a{flex:1;padding:16px 0;font-size:19px}
+    .ddb{padding:14px;margin:0}
+    .panel,.panel.areas{position:static;width:100%;box-shadow:none;grid-template-columns:1fr;background:transparent;color:#fff;padding:0 0 12px}
+    .dd:hover .panel,.dd:focus-within .panel{display:none}
+    .dd.show .panel{display:grid}
+    .panel a:hover{background:rgba(255,255,255,.05)}
+    .panel span{color:var(--dmute)}
+    .panel .side{border:0;padding:0}
+    .nav-cta{display:flex;margin-top:24px}
+  }
+  @media (max-width:760px){
+    .tb span:first-child{display:none}
+    .tb{gap:16px;font-size:13px}
+    .logo img{width:160px}
+    .bar{min-height:68px}
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { business } from '../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: 'Contact', item: new URL('/contact/', Astro.site).href }] }];
+---
+<Base title="Get a Concrete Estimate | Galmec Engineering, Sacramento" description={`Request an estimate for concrete driveways, patios, steps, sidewalks, curb and gutter or foundations in Sacramento and Northern California. Call ${business.phone}.`} schema={schema}>
+  <section class="band dark ct">
+    <div class="wrap g">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Contact</span></nav>
+        <p class="eyebrow">Get an estimate</p>
+        <h1>Tell us about your project</h1>
+        <p class="lede">Send the basics and we'll follow up to set up a site visit. If it's easier, just call.</p>
+        <ul class="direct">
+          <li><span>Call</span><a href={business.phoneHref}>{business.phone}</a></li>
+          <li><span>Email</span><a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li><span>Area</span>{business.serviceArea}</li>
+          <li><span>License</span>CA Class A #{business.license}</li>
+        </ul>
+      </div>
+      <EstimateForm />
+    </div>
+  </section>
+</Base>
+<style>
+  .ct{padding-top:clamp(48px,7vw,96px)}
+  .g{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,80px);align-items:start}
+  h1{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
+  .crumbs{font-size:14px;color:#aab3bf;margin-bottom:28px}.crumbs a{text-decoration:none}
+  .direct{list-style:none;padding:0;margin:30px 0 0}
+  .direct li{display:grid;grid-template-columns:90px 1fr;padding:16px 0;border-top:1px solid var(--dline);overflow-wrap:anywhere}
+  .direct span{color:var(--dmute)}
+  .direct a{color:#fff;font-weight:600;text-decoration:none}
+  @media (max-width:900px){.g{grid-template-columns:1fr}}
+</style>

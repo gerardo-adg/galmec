@@ -1,0 +1,237 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ServiceSlider from '../components/ServiceSlider.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import EstimateForm from '../components/EstimateForm.astro';
+import { business, photos, services, cities, faqs } from '../data/site';
+
+const more = services.filter((s) => !s.primary);
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name: business.name, url: new URL('/', Astro.site).href };
+---
+<Base
+  title="Concrete Contractor in Sacramento, CA | Galmec Engineering"
+  description="Galmec Engineering is a licensed Sacramento concrete contractor (CA Class A Lic. #1165442) for driveways, patios, steps, sidewalks, curb and gutter and foundations across Northern California. Call (916) 694-7304."
+  schema={[faqSchema, siteSchema]}
+>
+  <section class="hero">
+    <Image src={photos.stairs} alt="Concrete stairs and landings built by Galmec Engineering on a hillside lot" widths={[640, 1024, 1600]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
+    <div class="wrap in">
+      <p class="eyebrow">Licensed Class A contractor · Sacramento, CA</p>
+      <h1>Sacramento Concrete Contractor</h1>
+      <p class="sub">Built right from the ground up.</p>
+      <p class="lede">Driveways, patios, steps, sidewalks, curb and gutter and foundations for homeowners, businesses, general contractors and cities across Northern California. One crew handles it all, from demo and grading to the final finish.</p>
+      <div class="row">
+        <a class="btn p" href="#estimate">Get an estimate</a>
+        <a class="btn o" href="/our-work/">View our work</a>
+      </div>
+    </div>
+    <a class="tag" href="/our-work/">
+      <span>Recent project</span>
+      <b>Hillside stairs &amp; landings</b>
+    </a>
+  </section>
+
+  <TrustStrip />
+
+  <section class="band">
+    <div class="wrap split">
+      <div class="collage rv">
+        <Image src={photos.entry} alt="Front entry concrete steps and curved landing by Galmec Engineering" widths={[400, 700]} sizes="(max-width:860px) 60vw, 30vw" class="a" loading="lazy" />
+        <Image src={photos.flatwork} alt="Side-yard concrete flatwork by Galmec Engineering" widths={[400, 700]} sizes="(max-width:860px) 50vw, 24vw" class="b" loading="lazy" />
+      </div>
+      <div class="rv">
+        <p class="eyebrow">Why Galmec</p>
+        <h2>Good concrete starts below grade</h2>
+        <p class="lede">Most driveways and patios that crack, sink or hold water failed underneath. That is why Galmec does its own demo, excavation, grading and base work instead of handing it off.</p>
+        <ul class="checks">
+          <li><b>Proper depth and base.</b> Soft soil comes out and aggregate base is compacted before any forms go in.</li>
+          <li><b>Graded to drain.</b> Slabs are set to shed water away from the house or building.</li>
+          <li><b>Steel where it belongs.</b> Rebar sits on chairs in the slab, not in the dirt.</li>
+          <li><b>Joints that do their job.</b> Control joints are laid out so cracking stays in the joints.</li>
+        </ul>
+        <a class="btn p" href="/about/">About Galmec</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">What we build</p>
+          <h2>Concrete services</h2>
+        </div>
+        <a class="btn o" href="/services/">All services</a>
+      </div>
+      <ServiceSlider />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">Recent projects</p>
+          <h2>Our concrete work</h2>
+          <p class="lede">Driveways, flatwork, steps and stairs poured by the Galmec crew around Sacramento.</p>
+        </div>
+        <a class="btn p" href="/our-work/">See all projects</a>
+      </div>
+      <WorkGrid />
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">How we work</p>
+          <h2>From first call to finished slab</h2>
+        </div>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">Who we work with</p>
+          <h2>Homes to public works</h2>
+        </div>
+      </div>
+      <div class="who">
+        <div class="rv"><h3>Homeowners</h3><p>Driveways, patios, walkways and steps, built to the same standard as commercial work.</p></div>
+        <div class="rv"><h3>Commercial properties</h3><p>Site concrete, walkways, curb and repairs for retail, office and industrial properties.</p></div>
+        <div class="rv"><h3>General contractors</h3><p>A concrete sub for flatwork, foundations, curb and gutter and site work packages.</p></div>
+        <div class="rv"><h3>Municipalities</h3><p>Sidewalks, curb and gutter and public works under a Class A license.</p></div>
+      </div>
+      <div class="also rv">
+        <p>Also from the same crew:</p>
+        {more.map((s) => <a href={`/${s.slug}/`}>{s.name} →</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap lic-split">
+      <div class="rv">
+        <p class="eyebrow">Verified credentials</p>
+        <h2>Licensed by the state of California</h2>
+        <p class="lede">Galmec Engineering is a growing construction and general engineering company focused on quality workmanship, reliable service and professional project execution. Our goal is to build long-term relationships with every client we work with.</p>
+      </div>
+      <div class="card rv">
+        <p class="k">{business.licenseClass}</p>
+        <p class="num">#{business.license}</p>
+        <dl>
+          <div><dt>Issued by</dt><dd>Contractors State License Board</dd></div>
+          <div><dt>Covers</dt><dd>Concrete, grading, excavation, paving and general engineering</dd></div>
+        </dl>
+        <a class="btn p" href={business.cslbUrl} rel="noopener">Verify on CSLB</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv">
+        <div>
+          <p class="eyebrow">Service areas</p>
+          <h2>Concrete across Northern California</h2>
+          <p class="lede">Based in Sacramento and working throughout the region.</p>
+        </div>
+        <a class="btn p" href="/areas/">All service areas</a>
+      </div>
+      <ul class="cities rv">
+        {cities.map((c) => <li><a href={`/areas/${c.slug}/`}><span>{c.name}, CA</span><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap"><Faq items={faqs} /></div>
+  </section>
+
+  <section class="band dark est" id="estimate">
+    <div class="wrap est-g">
+      <div class="rv">
+        <p class="eyebrow">Get an estimate</p>
+        <h2>Tell us about your project</h2>
+        <p class="lede">Send the basics and we will follow up to set up a site visit. Photos of the area help, and you can text them after you call.</p>
+        <ul class="direct">
+          <li><span>Call</span><a href={business.phoneHref}>{business.phone}</a></li>
+          <li><span>Email</span><a href={`mailto:${business.email}`}>{business.email}</a></li>
+          <li><span>License</span>CA Class A #{business.license}</li>
+        </ul>
+      </div>
+      <div class="rv"><EstimateForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;color:#fff;isolation:isolate;overflow:hidden;background:var(--dark)}
+  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 18s ease-out both}
+  @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,11,.94) 0%,rgba(6,8,11,.78) 42%,rgba(6,8,11,.2) 100%),linear-gradient(0deg,rgba(6,8,11,.5),transparent 40%)}
+  .in{padding-top:80px;padding-bottom:100px;width:100%}
+  .hero h1{max-width:11ch;font-size:clamp(48px,7.2vw,96px)}
+  .sub{font:600 clamp(24px,2.6vw,34px)/1.1 var(--head);color:#8fb3ff;text-transform:uppercase;margin:14px 0 22px}
+  .hero .lede{color:#cfd6de;margin-bottom:32px}
+  .hero .eyebrow{color:#8fb3ff}
+  .tag{position:absolute;right:max(4vw,18px);bottom:36px;background:rgba(10,13,17,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;text-decoration:none;color:#fff;display:grid;transition:background .3s}
+  .tag:hover{background:rgba(10,13,17,.9)}
+  .tag span{font-size:13px;color:#aab3bf}
+  @media (max-width:760px){.hero{align-items:flex-end;min-height:88svh}.hero::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 35%,rgba(6,8,11,.45))}.tag{display:none}.in{padding-bottom:56px}}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+  .collage{position:relative;min-height:540px}
+  .collage .a{position:absolute;left:0;top:0;width:72%;height:86%;object-fit:cover;border-radius:8px}
+  .collage .b{position:absolute;right:0;bottom:0;width:52%;height:58%;object-fit:cover;border-radius:8px;border:8px solid #fff;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+  .checks{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:14px}
+  .checks li{padding-left:36px;position:relative;color:var(--mute)}
+  .checks li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.6'/%3E%3C/svg%3E") center/16px no-repeat}
+  .checks b{color:var(--ink)}
+  @media (max-width:860px){.split{grid-template-columns:1fr}.collage{min-height:420px}}
+
+  .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .who>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 24px;border-top:3px solid var(--blue)}
+  .who h3{text-transform:uppercase;margin-bottom:10px}
+  .who p{color:var(--mute);margin:0;font-size:16px}
+  .also{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:28px;font-weight:600}
+  .also p{margin:0;color:var(--mute);font-weight:500}
+  .also a{color:var(--blue);text-decoration:none}
+  @media (max-width:980px){.who{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.who{grid-template-columns:1fr}}
+
+  .lic-split{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+  .card{background:var(--dark);color:#fff;border-radius:10px;padding:clamp(26px,3vw,40px);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border:28px solid rgba(31,107,255,.18);transform:rotate(45deg)}
+  .k{color:var(--dmute);font-size:15px;margin:0}
+  .num{font:700 clamp(46px,6vw,68px)/1 var(--head);margin:10px 0 24px;letter-spacing:.02em}
+  dl{margin:0 0 28px;display:grid;gap:12px}
+  dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;border-top:1px solid var(--dline);padding-top:12px}
+  dt{color:var(--dmute)}dd{margin:0}
+  @media (max-width:860px){.lic-split{grid-template-columns:1fr}}
+
+  .cities{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+  .cities a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;text-decoration:none;font:600 19px var(--body);transition:border-color .2s,color .2s}
+  .cities a:hover{border-color:var(--blue);color:var(--blue)}
+  .cities svg{color:var(--blue)}
+
+  .est-g{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,80px);align-items:start}
+  .direct{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:0}
+  .direct li{display:grid;grid-template-columns:90px 1fr;padding:16px 0;border-top:1px solid var(--dline);overflow-wrap:anywhere}
+  .direct span{color:var(--dmute)}
+  .direct a{color:#fff;font-weight:600;text-decoration:none}
+  @media (max-width:900px){.est-g{grid-template-columns:1fr}}
+</style>

@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceGrid from '../../components/ServiceGrid.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
+import Faq from '../../components/Faq.astro';
+import EstimateForm from '../../components/EstimateForm.astro';
+import { business, services, cities, photos, faqs } from '../../data/site';
+
+export function getStaticPaths() {
+  return cities.map((c) => ({ params: { city: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: { name: string; slug: string } };
+const url = new URL(`/areas/${c.slug}/`, Astro.site).href;
+const primary = services.filter((s) => s.primary);
+const others = cities.filter((o) => o.slug !== c.slug);
+const items: [string, string][] = [
+  [`Do you work in ${c.name}?`, `Yes. Galmec Engineering is based in Sacramento and pours concrete in ${c.name} and throughout Northern California.`],
+  faqs[0], faqs[1], faqs[3], faqs[5],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: `Concrete contractor in ${c.name}, CA`, serviceType: 'Concrete contractor', url,
+    provider: { '@id': new URL('/', Astro.site).href + '#business' }, areaServed: { '@type': 'City', name: c.name, containedInPlace: { '@type': 'State', name: 'California' } } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Service Areas', item: new URL('/areas/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: `${c.name}, CA`, item: url }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base title={`Concrete Contractor in ${c.name}, CA | Galmec Engineering`} description={`Licensed concrete contractor in ${c.name}, CA for driveways, patios, steps, sidewalks, curb and gutter and foundations. CA Class A Lic. #${business.license}. Call ${business.phone}.`} schema={schema}>
+  <PageHero img={photos.driveway} alt="Concrete driveway poured by Galmec Engineering" eyebrow={`${c.name}, California`} title={`Concrete Contractor in ${c.name}, CA`} lede={`Driveways, patios, steps, sidewalks, curb and gutter and foundations for ${c.name} homeowners, businesses and builders.`} crumbs={[['Service Areas', '/areas/'], [c.name, `/areas/${c.slug}/`]]} />
+  <section class="band">
+    <div class="wrap intro">
+      <div class="rv">
+        <h2>Concrete in {c.name}, built from the ground up</h2>
+        <p class="lede">Galmec Engineering is a licensed Class A contractor based in Sacramento. In {c.name} we build new driveways and replace old ones, pour patios and walkways, form steps and stairs, and build sidewalks, curb and gutter and foundations.</p>
+        <p class="lede">The same crew handles the demo, excavation, grading and base under every slab, so the concrete in {c.name} sits flat, drains away from the house and holds up.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Services in {c.name}</p><h2>What we pour</h2></div></div>
+      <ServiceGrid items={primary} cityName={c.name} />
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Recent projects</p><h2>Concrete work by Galmec</h2></div><a class="btn p" href="/our-work/">See all projects</a></div>
+      <WorkGrid />
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap"><Faq items={items} title={`Concrete in ${c.name}`} /></div>
+  </section>
+  <section class="band dark">
+    <div class="wrap est">
+      <div class="rv">
+        <p class="eyebrow">Get an estimate</p>
+        <h2>Concrete project in {c.name}?</h2>
+        <p class="lede">Send the basics and we'll follow up to set up a site visit, or call <a href={business.phoneHref}>{business.phone}</a>.</p>
+        <p class="near">Also serving: {others.map((o, i) => <><a href={`/areas/${o.slug}/`}>{o.name}</a>{i < others.length - 1 ? ', ' : ''}</>)}</p>
+      </div>
+      <div class="rv"><EstimateForm city={c.name} /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro{max-width:900px}
+  .intro h2{margin-bottom:20px}
+  .est{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,5vw,80px);align-items:start}
+  .est .lede a{color:#fff;font-weight:600}
+  .near{color:var(--dmute);font-size:15px;margin-top:28px}
+  .near a{color:#cfd6de}
+  @media (max-width:900px){.est{grid-template-columns:1fr}}
+</style>

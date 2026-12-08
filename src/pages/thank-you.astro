@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/site';
+---
+<Base title="Thank you | Galmec Engineering" description="Your estimate request was sent.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="band"><div class="wrap" style="max-width:720px">
+    <p class="eyebrow">Request sent</p>
+    <h1 style="font-size:clamp(40px,5vw,64px)">Thanks, we got it</h1>
+    <p class="lede" style="margin:18px 0 28px">We'll call you back soon to talk through your project. Need us sooner? Call <a href={business.phoneHref}>{business.phone}</a>.</p>
+    <a class="btn p" href="/">Back to home</a>
+  </div></section>
+</Base>

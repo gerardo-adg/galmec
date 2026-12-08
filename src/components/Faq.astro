@@ -1,0 +1,33 @@
+---
+interface Props { items: [string, string][]; title?: string; dark?: boolean }
+const { items, title = 'Common questions' } = Astro.props;
+---
+<div class="faq">
+  <div class="intro rv">
+    <p class="eyebrow">FAQ</p>
+    <h2>{title}</h2>
+  </div>
+  <div class="list rv">
+    {items.map(([q, a], i) => (
+      <details open={i === 0}>
+        <summary>{q}<span aria-hidden="true"></span></summary>
+        <p>{a}</p>
+      </details>
+    ))}
+  </div>
+</div>
+<style>
+  .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,80px)}
+  details{border-bottom:1px solid var(--line)}
+  details:first-child{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 clamp(18px,1.6vw,21px) var(--body);min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary span{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s,background .3s}
+  summary span::before,summary span::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);transform:translate(-50%,-50%)}
+  summary span::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+  details[open] summary span{background:var(--blue);border-color:var(--blue)}
+  details[open] summary span::before{background:#fff}
+  details[open] summary span::after{transform:translate(-50%,-50%) rotate(0);background:#fff}
+  details p{color:var(--mute);max-width:66ch;padding-bottom:22px;margin:0}
+  @media (max-width:860px){.faq{grid-template-columns:1fr}}
+</style>

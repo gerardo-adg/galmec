@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceGrid from '../../components/ServiceGrid.astro';
+import Process from '../../components/Process.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, photos } from '../../data/site';
+const primary = services.filter((s) => s.primary), more = services.filter((s) => !s.primary);
+const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+  { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services/', Astro.site).href }] }];
+---
+<Base title="Concrete Services in Sacramento, CA | Galmec Engineering" description="Concrete driveways, patios and flatwork, steps and stairs, sidewalks, curb and gutter, foundations and commercial concrete in Sacramento, plus asphalt paving, grading and excavation." ogImage={photos.driveway} schema={schema}>
+  <PageHero img={photos.driveway} alt="Two-car concrete driveway poured by Galmec Engineering" eyebrow="Services" title="Concrete Services in Sacramento" lede="Residential and commercial concrete built by one licensed crew from the dirt up: demo, grading, base, forms, steel, pour and finish." crumbs={[['Services', '/services/']]} />
+  <section class="band">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Concrete</p><h2>What we pour</h2></div></div>
+      <ServiceGrid items={primary} />
+    </div>
+  </section>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">How we work</p><h2>Our process</h2></div></div>
+      <Process />
+    </div>
+  </section>
+  <section class="band soft">
+    <div class="wrap">
+      <div class="head-row rv"><div><p class="eyebrow">Also from our crew</p><h2>Paving &amp; site work</h2><p class="lede">The work that goes under and around the concrete, available on its own too.</p></div></div>
+      <ServiceGrid items={more} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>
