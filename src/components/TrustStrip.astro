@@ -4,7 +4,7 @@ const items = [
   ['Licensed & verifiable', `CA Class A Lic. #${business.license}`, business.cslbUrl],
   ['Concrete first', 'Driveways, flatwork, steps, curb & foundations', null],
   ['Ground to finish', 'Demo, grading and base done by our own crew', null],
-  ['Homes & commercial', 'Homeowners, GCs, property owners and cities', null],
+  ['Residential & commercial', 'Homeowners, GCs, property owners and cities', null],
 ] as const;
 ---
 <div class="ts">
@@ -27,5 +27,5 @@ const items = [
   span,a{color:var(--mute);font-size:15px;line-height:1.4;display:block}
   a{text-decoration:underline;text-decoration-color:#c5cbd3;text-underline-offset:3px}
   @media (max-width:980px){.g{grid-template-columns:1fr 1fr}.it:nth-child(3){border-left:0;padding-left:0}.it:nth-child(n+3){border-top:1px solid var(--line)}}
-  @media (max-width:560px){.g{grid-template-columns:1fr}.it+.it{border-left:0;padding-left:0;border-top:1px solid var(--line)}.it{padding:18px 0}}
+  @media (max-width:760px){.g{grid-template-columns:1fr}.it:not(:last-child){display:none}.it,.it+.it{border:0;padding:18px 0}}
 </style>

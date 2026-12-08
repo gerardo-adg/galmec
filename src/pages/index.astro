@@ -33,7 +33,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <img src={hd[1].src} srcset={srcset(hd)} sizes="100vw" width={heroDesk.width} height={heroDesk.height} alt="Concrete stairs, landings and walkway built by Galmec Engineering on a hillside lot" class="bg" loading="eager" fetchpriority="high" decoding="async" />
     </picture>
     <div class="wrap in">
-      <p class="eyebrow">Licensed Class A contractor · Sacramento, CA</p>
+      <p class="ver"><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>Licensed Class A<span class="sep" aria-hidden="true"></span>Sacramento, CA</p>
       <h1>Sacramento Concrete Contractor</h1>
       <p class="sub">Built right from the ground up.</p>
       <p class="lede">Driveways, patios, steps, sidewalks, curb and gutter and foundations for homeowners, businesses, general contractors and cities across Northern California. One crew handles it all, from demo and grading to the final finish.</p>
@@ -196,7 +196,9 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
   .hero h1{max-width:13ch;font-size:clamp(38px,5.6vw,74px)}
   .sub{font:600 clamp(19px,2vw,26px)/1.15 var(--head);color:#8fb3ff;text-transform:uppercase;margin:14px 0 22px}
   .hero .lede{color:#cfd6de;margin-bottom:32px}
-  .hero .eyebrow{color:#8fb3ff}
+  .ver{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 22px;color:#e6ecf3;font:500 15px var(--body)}
+  .chk{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(31,107,255,.25)}
+  .sep{width:1px;height:14px;background:rgba(255,255,255,.35)}
   .tag{position:absolute;right:max(4vw,18px);bottom:36px;background:rgba(10,13,17,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;text-decoration:none;color:#fff;display:grid;transition:background .3s}
   .tag:hover{background:rgba(10,13,17,.9)}
   .tag span{font-size:13px;color:#aab3bf}
