@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import heroDesk from '../assets/hero/hero-desktop-hillside-concrete-stairs.webp';
-import heroMob from '../assets/hero/hero-mobile-hillside-concrete-stairs.webp';
+import heroDesk from '../assets/hero/hero-desktop-concrete-patio-steps.webp';
+import heroMob from '../assets/hero/hero-mobile-concrete-patio-steps.webp';
 import Base from '../layouts/Base.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
@@ -17,7 +17,7 @@ const faqSchema = {
   mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 };
 const hd = await Promise.all([960, 1440, 1672].map((w) => getImage({ src: heroDesk, width: w, format: 'webp' })));
-const hm = await Promise.all([480, 760, 1086].map((w) => getImage({ src: heroMob, width: w, format: 'webp' })));
+const hm = await Promise.all([480, 760, 941].map((w) => getImage({ src: heroMob, width: w, format: 'webp' })));
 const srcset = (arr: { src: string; attributes: Record<string, unknown> }[]) => arr.map((i) => `${i.src} ${i.attributes.width}w`).join(', ');
 const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name: business.name, url: new URL('/', Astro.site).href };
 ---
@@ -30,7 +30,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
   <section class="hero">
     <picture>
       <source media="(max-width: 760px)" srcset={srcset(hm)} sizes="100vw" />
-      <img src={hd[1].src} srcset={srcset(hd)} sizes="100vw" width={heroDesk.width} height={heroDesk.height} alt="Concrete stairs, landings and walkway built by Galmec Engineering on a hillside lot" class="bg" loading="eager" fetchpriority="high" decoding="async" />
+      <img src={hd[1].src} srcset={srcset(hd)} sizes="100vw" width={heroDesk.width} height={heroDesk.height} alt="Broom-finish concrete patio and steps with clean control joints" class="bg" loading="eager" fetchpriority="high" decoding="async" />
     </picture>
     <div class="wrap in">
       <p class="ver"><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>Licensed Class A<span class="sep" aria-hidden="true"></span>Sacramento, CA</p>
@@ -43,8 +43,8 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       </div>
     </div>
     <a class="tag" href="/our-work/">
-      <span>Recent project</span>
-      <b>Hillside stairs &amp; landings</b>
+      <span>Our work</span>
+      <b>See recent projects →</b>
     </a>
   </section>
 
@@ -189,7 +189,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
 
 <style>
   .hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;color:#fff;isolation:isolate;overflow:hidden;background:var(--dark)}
-  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2;animation:kb 18s ease-out both}
+  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;animation:kb 18s ease-out both}
   @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,11,.92) 0%,rgba(6,8,11,.72) 38%,rgba(6,8,11,.1) 75%,rgba(6,8,11,0) 100%),linear-gradient(0deg,rgba(6,8,11,.4),transparent 35%)}
   .in{padding-top:80px;padding-bottom:100px;width:100%}
