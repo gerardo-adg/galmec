@@ -33,7 +33,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <img src={hd[1].src} srcset={srcset(hd)} sizes="100vw" width={heroDesk.width} height={heroDesk.height} alt="Broom-finish concrete patio and steps with clean control joints" class="bg" loading="eager" fetchpriority="high" decoding="async" />
     </picture>
     <div class="wrap in">
-      <p class="ver"><span class="chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>Licensed Class A<span class="sep" aria-hidden="true"></span>Sacramento, CA</p>
+      <p class="drawn"><i aria-hidden="true"></i>Licensed Class A · Sacramento, CA</p>
       <h1>Sacramento Concrete Contractor</h1>
       <p class="sub">Built right from the ground up.</p>
       <p class="lede">Driveways, patios, foundations, and flatwork for residential, commercial, and municipal projects across Northern California.</p>
@@ -196,13 +196,13 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
   .hero h1{max-width:13ch;font-size:clamp(38px,5.6vw,74px)}
   .sub{font:600 clamp(19px,2vw,26px)/1.15 var(--head);color:#8fb3ff;text-transform:uppercase;margin:14px 0 22px}
   .hero .lede{color:#cfd6de;margin-bottom:32px}
-  .ver{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 22px;color:#e6ecf3;font:500 15px var(--body)}
-  .chk{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(31,107,255,.25)}
-  .sep{width:1px;height:14px;background:rgba(255,255,255,.35)}
+  .drawn{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#cfdcff}
+  .drawn i{flex:none;height:2px;width:48px;background:var(--blue);transform-origin:left;animation:draw 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .tag{position:absolute;right:max(4vw,18px);bottom:36px;background:rgba(10,13,17,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;text-decoration:none;color:#fff;display:grid;transition:background .3s}
   .tag:hover{background:rgba(10,13,17,.9)}
   .tag span{font-size:13px;color:#aab3bf}
-  @media (max-width:760px){.hero{align-items:flex-start;min-height:88svh;text-align:center}.hero h1{margin-inline:auto}.hero .lede{margin-inline:auto}.ver{justify-content:center}.hero .row{justify-content:center}.hero .bg{top:auto;bottom:0;height:112%;object-position:50% 100%;transform-origin:50% 100%}.hero::after{background:linear-gradient(180deg,rgba(6,8,11,.6) 0%,rgba(6,8,11,.9) 14%,rgba(6,8,11,.9) 60%,rgba(6,8,11,.4) 82%,rgba(6,8,11,.08) 100%)}.tag{display:none}.in{padding-top:116px;padding-bottom:130px}}
+  @media (max-width:760px){.hero{align-items:flex-start;min-height:88svh;text-align:center}.hero h1{margin-inline:auto}.hero .lede{margin-inline:auto}.drawn{justify-content:center;gap:10px;font-size:12px;letter-spacing:.06em}.drawn i{width:24px}.hero .row{justify-content:center}.hero .bg{top:auto;bottom:0;height:112%;object-position:50% 100%;transform-origin:50% 100%}.hero::after{background:linear-gradient(180deg,rgba(6,8,11,.5) 0%,rgba(6,8,11,.78) 14%,rgba(6,8,11,.78) 60%,rgba(6,8,11,.32) 82%,rgba(6,8,11,.05) 100%)}.tag{display:none}.in{padding-top:116px;padding-bottom:130px}}
 
   .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
   .collage{position:relative;min-height:540px}
@@ -213,6 +213,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
   .checks li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.6'/%3E%3C/svg%3E") center/16px no-repeat}
   .checks b{color:var(--ink)}
   @media (max-width:860px){.split{grid-template-columns:1fr}.collage{min-height:420px}}
+  @media (max-width:560px){.split{gap:28px}.collage{min-height:0;aspect-ratio:1/0.92}.checks{margin:20px 0 24px}}
 
   .who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
   .who>div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 24px;border-top:3px solid var(--blue)}
