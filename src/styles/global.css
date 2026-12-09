@@ -21,7 +21,6 @@ p{margin:0 0 1em}
 .dark{background:var(--dark);color:#e8ecf1}
 .dark h2,.dark h3{color:#fff}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
-.eyebrow::before{content:"";width:26px;height:2px;background:currentColor}
 .dark .eyebrow{color:#6d9dff}
 .lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:62ch}
 .dark .lede{color:var(--dmute)}

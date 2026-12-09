@@ -13,7 +13,7 @@ const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note } = A
         {crumbs.map(([n, h], i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{n}</span> : <a href={h}>{n}</a>}</li>)}
       </ol></nav>
     )}
-    <p class="drawn"><i aria-hidden="true"></i>Licensed Class A · {place}</p>
+    <p class="drawn">Licensed Class A · {place}</p>
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <div class="row">
@@ -30,12 +30,10 @@ const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note } = A
   .in{padding-top:clamp(64px,10vw,120px);padding-bottom:clamp(64px,10vw,120px)}
   h1{max-width:18ch;font-size:clamp(32px,4.4vw,58px)}
   .lede{color:#cfd6de;margin:20px 0 30px}
-  .drawn{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#cfdcff}
-  .drawn i{flex:none;height:2px;width:48px;background:var(--blue);transform-origin:left;animation:draw 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .drawn{display:flex;align-items:center;gap:10px;margin:0 0 22px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#cfdcff}
   .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;font-size:14px;color:#aab3bf}
   .crumbs li+li::before{content:"/";margin-right:8px;opacity:.5}
   .crumbs a{text-decoration:none}.crumbs a:hover{color:#fff}
   .note{font-size:13px;color:#8a94a1;margin-top:18px}
-  @media (max-width:760px){.in{text-align:center}h1{margin-inline:auto}.lede{margin-inline:auto}.row,.crumbs ol,.drawn{justify-content:center}.drawn{gap:10px;font-size:12px;letter-spacing:.06em}.drawn i{width:24px}.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
+  @media (max-width:760px){.in{text-align:center}h1{margin-inline:auto}.lede{margin-inline:auto}.row,.crumbs ol,.drawn{justify-content:center}.drawn{gap:10px;font-size:12px;letter-spacing:.06em}.ph::after{background:linear-gradient(0deg,rgba(6,8,11,.96) 25%,rgba(6,8,11,.78))}}
 </style>

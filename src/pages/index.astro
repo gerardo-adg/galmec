@@ -33,7 +33,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <img src={hd[1].src} srcset={srcset(hd)} sizes="100vw" width={heroDesk.width} height={heroDesk.height} alt="Broom-finish concrete patio and steps with clean control joints" class="bg" loading="eager" fetchpriority="high" decoding="async" />
     </picture>
     <div class="wrap in">
-      <p class="drawn"><i aria-hidden="true"></i>Licensed Class A · Sacramento, CA</p>
+      <p class="drawn">Licensed Class A · Sacramento, CA</p>
       <h1>Sacramento Concrete Contractor</h1>
       <p class="sub">Built right from the ground up.</p>
       <p class="lede">Driveways, patios, foundations, and flatwork for residential, commercial, and municipal projects across Northern California.</p>
@@ -196,13 +196,11 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
   .hero h1{max-width:13ch;font-size:clamp(38px,5.6vw,74px)}
   .sub{font:600 clamp(19px,2vw,26px)/1.15 var(--head);color:#8fb3ff;text-transform:uppercase;margin:14px 0 22px}
   .hero .lede{color:#cfd6de;margin-bottom:32px}
-  .drawn{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#cfdcff}
-  .drawn i{flex:none;height:2px;width:48px;background:var(--blue);transform-origin:left;animation:draw 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .drawn{display:flex;align-items:center;gap:10px;margin:0 0 22px;font:700 14px var(--head);letter-spacing:.12em;text-transform:uppercase;color:#cfdcff}
   .tag{position:absolute;right:max(4vw,18px);bottom:36px;background:rgba(10,13,17,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:14px 18px;text-decoration:none;color:#fff;display:grid;transition:background .3s}
   .tag:hover{background:rgba(10,13,17,.9)}
   .tag span{font-size:13px;color:#aab3bf}
-  @media (max-width:760px){.hero{align-items:flex-start;min-height:88svh;text-align:center}.hero h1{margin-inline:auto}.hero .lede{margin-inline:auto}.drawn{justify-content:center;gap:10px;font-size:12px;letter-spacing:.06em}.drawn i{width:24px}.hero .row{justify-content:center}.hero .bg{top:auto;bottom:0;height:112%;object-position:50% 100%;transform-origin:50% 100%}.hero::after{background:linear-gradient(180deg,rgba(6,8,11,.5) 0%,rgba(6,8,11,.78) 14%,rgba(6,8,11,.78) 60%,rgba(6,8,11,.32) 82%,rgba(6,8,11,.05) 100%)}.tag{display:none}.in{padding-top:116px;padding-bottom:130px}}
+  @media (max-width:760px){.hero{align-items:flex-start;min-height:88svh;text-align:center}.hero h1{margin-inline:auto}.hero .lede{margin-inline:auto}.drawn{justify-content:center;gap:10px;font-size:12px;letter-spacing:.06em}.hero .row{justify-content:center}.hero .bg{top:auto;bottom:0;height:112%;object-position:50% 100%;transform-origin:50% 100%}.hero::after{background:linear-gradient(180deg,rgba(6,8,11,.5) 0%,rgba(6,8,11,.78) 14%,rgba(6,8,11,.78) 60%,rgba(6,8,11,.32) 82%,rgba(6,8,11,.05) 100%)}.tag{display:none}.in{padding-top:116px;padding-bottom:130px}}
 
   .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
   .collage{position:relative;min-height:540px}

@@ -29,6 +29,7 @@ const items = [
     @media (max-width:1100px){.g{grid-template-columns:1fr 1fr}.it{padding:22px 24px}}
   @media (max-width:760px){
     .ts{position:relative;z-index:3;height:0;border:0;background:transparent}
+    .ts+:global(section){padding-top:68px}
     .g{display:flex;justify-content:center;background:transparent;border:0;transform:translateY(-50%)}
     .it:not(:last-child){display:none}
     .it{align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;box-shadow:0 10px 28px rgba(6,8,11,.22),0 0 0 1px rgba(14,17,22,.06)}
