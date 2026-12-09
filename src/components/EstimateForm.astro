@@ -2,24 +2,44 @@
 import { business, services, cities } from '../data/site';
 interface Props { preset?: string; city?: string }
 const { preset, city } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
 ---
-<form class="ef" name="estimate" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company_website">
+<form class="ef" name="estimate" method="POST" action="/thank-you/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company_website" novalidate>
+  <div class="hd"><span>Free estimate</span><span class="lic">Licensed Class A #{business.license}</span></div>
   <input type="hidden" name="form-name" value="estimate" />
   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
-  <div class="f"><label for="ef-name">Name</label><input id="ef-name" name="name" autocomplete="name" required /></div>
-  <div class="f"><label for="ef-phone">Phone</label><input id="ef-phone" name="phone" type="tel" autocomplete="tel" required /></div>
-  <div class="f"><label for="ef-email">Email <span>(optional)</span></label><input id="ef-email" name="email" type="email" autocomplete="email" /></div>
-  <div class="f"><label for="ef-city">Project city</label>
-    <input id="ef-city" name="city" list="ef-cities" value={city} placeholder="e.g. Elk Grove" />
-    <datalist id="ef-cities">{cities.map((c) => <option value={c.name} />)}</datalist>
+
+  <div class="f"><label for={`ef-name-${uid}`}>Name</label><input id={`ef-name-${uid}`} name="name" autocomplete="name" required /></div>
+  <div class="f"><label for={`ef-phone-${uid}`}>Phone</label><input id={`ef-phone-${uid}`} name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(916) 555-0123" required /></div>
+  <div class="f"><label for={`ef-email-${uid}`}>Email</label><input id={`ef-email-${uid}`} name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></div>
+  <div class="f"><label for={`ef-city-${uid}`}>Project city</label>
+    <input id={`ef-city-${uid}`} name="city" list={`ef-cities-${uid}`} value={city} placeholder="Elk Grove" autocomplete="address-level2" required />
+    <datalist id={`ef-cities-${uid}`}>{cities.map((c) => <option value={c.name} />)}</datalist>
   </div>
-  <div class="f full"><span class="lab">Project type</span>
-    <div class="chips" role="group" aria-label="Project type">
-      {services.map((s) => <label class="chip"><input type="checkbox" name="project_type" value={s.name} checked={preset === s.slug} /><span>{s.name}</span></label>)}
-      <label class="chip"><input type="checkbox" name="project_type" value="Other" /><span>Other</span></label>
+
+  <fieldset class="f full svc">
+    <legend>Service <span>(pick all that apply)</span></legend>
+    <div class="chips">
+      {services.map((s) => <label class="chip"><input type="checkbox" name="project_type" value={s.name} data-slug={s.slug} checked={preset === s.slug} /><span>{s.name}</span></label>)}
+      <label class="chip"><input type="checkbox" name="project_type" value="Other" data-slug="other" /><span>Other</span></label>
     </div>
+    <p class="err" data-for="svc"></p>
+  </fieldset>
+
+  <div class="f full"><label for={`ef-details-${uid}`}>Project details <span>(optional)</span></label><textarea id={`ef-details-${uid}`} name="details" rows="3" placeholder="What needs to be built or replaced, rough size, and timing"></textarea></div>
+
+  <div class="f full">
+    <span class="lab">Photos <span>(optional, up to 3)</span></span>
+    <label class="drop" for={`ef-photos-${uid}`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span><b>Add photos of the area</b><small>Helps us price it before we call</small></span>
+    </label>
+    <input class="file" id={`ef-photos-${uid}`} type="file" name="photo_1" accept="image/*" multiple />
+    <input class="hide" type="file" name="photo_2" tabindex="-1" aria-hidden="true" />
+    <input class="hide" type="file" name="photo_3" tabindex="-1" aria-hidden="true" />
+    <ul class="thumbs" aria-live="polite"></ul>
   </div>
-  <div class="f full"><label for="ef-details">Project details</label><textarea id="ef-details" name="details" rows="4" placeholder="What needs to be built or replaced, rough size, and timing"></textarea></div>
+
   <div class="f full sub">
     <button class="btn p" type="submit">Send my project</button>
     <span>Or call <a href={business.phoneHref}>{business.phone}</a></span>
@@ -27,44 +47,124 @@ const { preset, city } = Astro.props;
   <p class="msg" role="status" aria-live="polite"></p>
 </form>
 <script>
+  const MAX = 3, LIMIT = 7.5 * 1024 * 1024;
+  async function shrink(file: File): Promise<File> {
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d')!.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob: Blob | null = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+      if (!blob) return file;
+      return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+    } catch { return file; }
+  }
+
   document.querySelectorAll<HTMLFormElement>('form.ef').forEach((f) => {
     const msg = f.querySelector('.msg') as HTMLElement;
+    const picker = f.querySelector('input.file') as HTMLInputElement;
+    const thumbs = f.querySelector('.thumbs') as HTMLUListElement;
+    const boxes = [...f.querySelectorAll<HTMLInputElement>('input[name=project_type]')];
+    const svcErr = f.querySelector('.err[data-for=svc]') as HTMLElement;
+    let photos: File[] = [];
+
+    // Pre-select the service the visitor came from (/contact/?service=slug)
+    const want = new URLSearchParams(location.search).get('service');
+    if (want) boxes.forEach((b) => { if (b.dataset.slug === want) b.checked = true; });
+
+    const draw = () => {
+      thumbs.innerHTML = '';
+      photos.forEach((p, i) => {
+        const li = document.createElement('li');
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(p); img.alt = '';
+        const x = document.createElement('button');
+        x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', `Remove photo ${i + 1}`);
+        x.onclick = () => { photos.splice(i, 1); draw(); };
+        li.append(img, x); thumbs.append(li);
+      });
+    };
+    picker.addEventListener('change', () => {
+      const add = [...(picker.files || [])].filter((p) => p.type.startsWith('image/') || /\.(heic|heif)$/i.test(p.name));
+      photos = [...photos, ...add].slice(0, MAX);
+      picker.value = '';
+      draw();
+    });
+
+    boxes.forEach((b) => b.addEventListener('change', () => { svcErr.textContent = ''; f.querySelector('.svc')!.classList.remove('bad'); }));
+
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!f.reportValidity()) return;
+      msg.className = 'msg'; msg.textContent = '';
+      const noSvc = !boxes.some((b) => b.checked);
+      f.querySelector('.svc')!.classList.toggle('bad', noSvc);
+      svcErr.textContent = noSvc ? 'Pick at least one service.' : '';
+      if (!f.checkValidity() || noSvc) {
+        f.reportValidity();
+        if (noSvc && f.checkValidity()) boxes[0].focus();
+        return;
+      }
       const btn = f.querySelector('button[type=submit]') as HTMLButtonElement;
-      btn.disabled = true; btn.textContent = 'Sending…';
+      btn.disabled = true; btn.textContent = photos.length ? 'Uploading photos…' : 'Sending…';
       try {
-        const body = new URLSearchParams(new FormData(f) as unknown as Record<string, string>).toString();
-        const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+        const data = new FormData(f);
+        ['photo_1', 'photo_2', 'photo_3'].forEach((n) => data.delete(n));
+        let total = 0;
+        const small = await Promise.all(photos.map(shrink));
+        small.forEach((p, i) => { if (total + p.size <= LIMIT) { total += p.size; data.append(`photo_${i + 1}`, p); } });
+        const r = await fetch('/', { method: 'POST', body: data });
         if (!r.ok) throw new Error(String(r.status));
-        f.reset();
-        msg.className = 'msg ok';
-        msg.textContent = 'Thanks! Your project details were sent. We will call you back soon.';
+        location.href = f.getAttribute('action') || '/thank-you/';
       } catch {
         msg.className = 'msg err';
         msg.textContent = 'Your request could not be sent from here. Please call (916) 694-7304 or email mannygalan.paving@icloud.com.';
-      } finally { btn.disabled = false; btn.textContent = 'Send my project'; }
+        btn.disabled = false; btn.textContent = 'Send my project';
+      }
     });
   });
 </script>
 <style>
-  .ef{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:#fff;color:var(--ink);border-radius:10px;padding:clamp(22px,3vw,36px);box-shadow:0 30px 70px rgba(0,0,0,.18)}
+  .ef{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;background:#fff;color:var(--ink);border-radius:10px;padding:0 clamp(20px,3vw,34px) clamp(22px,3vw,34px);box-shadow:0 30px 70px rgba(0,0,0,.18);overflow:hidden}
+  .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ink);color:#fff;margin:0 calc(-1 * clamp(20px,3vw,34px)) 6px;padding:14px clamp(20px,3vw,34px)}
+  .hd span:first-child{font:700 15px var(--head);letter-spacing:.08em;text-transform:uppercase}
+  .hd .lic{font-size:13px;color:rgba(255,255,255,.7)}
   .full{grid-column:1/-1}
-  label,.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
-  label span{font-weight:400;color:var(--mute)}
-  input:not([type=checkbox]),textarea{width:100%;font:16px var(--body);border:1px solid #cfd5dc;border-radius:6px;padding:12px 14px;min-height:50px;background:#fff;color:var(--ink)}
+  fieldset{border:0;margin:0;padding:0;min-width:0}
+  label,.lab,legend{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+  label span,.lab span,legend span{font-weight:400;color:var(--mute)}
+  input:not([type=checkbox]):not([type=file]),textarea{width:100%;font:16px var(--body);border:1px solid #cfd5dc;border-radius:6px;padding:12px 14px;min-height:50px;background:#fff;color:var(--ink)}
+  textarea{min-height:96px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#9aa3ad}
   input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,107,255,.18)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{margin:0;cursor:pointer;font-weight:500}
   .chip input{position:absolute;opacity:0;pointer-events:none}
-  .chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid #cfd5dc;border-radius:999px;font-size:15px;transition:.2s}
+  .chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #cfd5dc;border-radius:999px;font-size:14px;color:var(--ink);transition:.2s}
+  .chip:hover span{border-color:var(--ink)}
   .chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
   .chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-  .sub{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+  .svc.bad .chip span{border-color:#b3261e}
+  .err{margin:6px 0 0;color:#b3261e;font-size:14px;min-height:0}
+  .err:empty{display:none}
+  .drop{display:flex;align-items:center;gap:14px;border:1.5px dashed #9aa3ad;border-radius:8px;padding:14px 16px;cursor:pointer;font-weight:400;margin:0;color:var(--ink);transition:.2s}
+  .drop:hover{border-color:var(--blue);background:#f4f8ff}
+  .drop svg{flex:none;color:var(--blue)}
+  .drop b{display:block;font-weight:600;font-size:15px}
+  .drop small{display:block;color:var(--mute);font-size:13px}
+  .file{position:absolute;width:1px;height:1px;opacity:0}
+  .f:has(.file:focus-visible) .drop{outline:3px solid var(--blue);outline-offset:2px}
+  .hide{display:none}
+  .thumbs{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+  .thumbs:empty{display:none}
+  .thumbs :global(li){position:relative;width:76px;height:76px;border-radius:6px;overflow:hidden;background:#eef1f4}
+  .thumbs :global(img){width:100%;height:100%;object-fit:cover;display:block}
+  .thumbs :global(button){position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(10,14,18,.75);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+  .sub{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:4px}
   .sub span{color:var(--mute)}.sub a{color:var(--ink);font-weight:600}
   .msg{grid-column:1/-1;margin:0;font-weight:500}
-  .msg.ok{color:#137a3a}.msg.err{color:#b3261e}
+  .msg:empty{display:none}
+  .msg.err{color:#b3261e}
   .hp{position:absolute;left:-9999px}
-  @media (max-width:560px){.ef{grid-template-columns:1fr}}
+  @media (max-width:560px){.ef{grid-template-columns:1fr}.sub .btn{width:100%}.sub{justify-content:center}}
 </style>

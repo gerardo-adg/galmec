@@ -16,6 +16,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', i
         <p class="lede">Send the basics and we'll follow up to set up a site visit. If it's easier, just call.</p>
         <ul class="direct">
           <li><span>Call</span><a href={business.phoneHref}>{business.phone}</a></li>
+          <li><span>Also call</span><a href={business.contact2.phoneHref}>{business.contact2.name}, {business.contact2.phone}</a></li>
           <li><span>Email</span><a href={`mailto:${business.email}`}>{business.email}</a></li>
           <li><span>Area</span>{business.serviceArea}</li>
           <li><span>License</span>CA Class A #{business.license}</li>

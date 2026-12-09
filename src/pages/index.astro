@@ -175,9 +175,10 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <div class="rv">
         <p class="eyebrow">Get an estimate</p>
         <h2>Tell us about your project</h2>
-        <p class="lede">Send the basics and we will follow up to set up a site visit. Photos of the area help, and you can text them after you call.</p>
+        <p class="lede">Send the basics and we will follow up to set up a site visit. Add a few photos of the area if you can. It helps us price the job before we call.</p>
         <ul class="direct">
           <li><span>Call</span><a href={business.phoneHref}>{business.phone}</a></li>
+          <li><span>Also call</span><a href={business.contact2.phoneHref}>{business.contact2.name}, {business.contact2.phone}</a></li>
           <li><span>Email</span><a href={`mailto:${business.email}`}>{business.email}</a></li>
           <li><span>License</span>CA Class A #{business.license}</li>
         </ul>

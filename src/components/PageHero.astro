@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { business } from '../data/site';
-interface Props { img: ImageMetadata; alt: string; eyebrow?: string; place?: string; title: string; lede?: string; crumbs?: [string, string][]; note?: string }
-const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note } = Astro.props;
+interface Props { img: ImageMetadata; alt: string; eyebrow?: string; place?: string; title: string; lede?: string; crumbs?: [string, string][]; note?: string; cta?: string }
+const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note, cta } = Astro.props;
 ---
 <section class="ph">
   <Image src={img} alt={alt} widths={[640, 1024, 1600]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
@@ -17,7 +17,7 @@ const { img, alt, place = 'Sacramento, CA', title, lede, crumbs = [], note } = A
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <div class="row">
-      <a class="btn p" href="/contact/">Get an estimate</a>
+      <a class="btn p" href={cta || '/contact/'}>Get an estimate</a>
       <a class="btn o" href={business.phoneHref}>Call {business.phone}</a>
     </div>
     {note && <p class="note">{note}</p>}

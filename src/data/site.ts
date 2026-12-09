@@ -21,6 +21,7 @@ export const business = {
   licenseClass: 'California General Engineering Contractor – Class A',
   cslbUrl: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx',
   serviceArea: 'Sacramento and surrounding areas throughout Northern California',
+  contact2: { name: 'Miguel Galan', phone: '(916) 882-7606', phoneHref: 'tel:+19168827606', phoneE164: '+1-916-882-7606' },
 };
 
 export const photos = { stairs, driveway, flatwork, entry, sidewalk, foundation, pour, asphalt, grading };

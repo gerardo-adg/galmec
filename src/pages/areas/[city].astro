@@ -59,7 +59,7 @@ const schema = [
       <div class="rv">
         <p class="eyebrow">Get an estimate</p>
         <h2>Concrete project in {c.name}?</h2>
-        <p class="lede">Send the basics and we'll follow up to set up a site visit, or call <a href={business.phoneHref}>{business.phone}</a>.</p>
+        <p class="lede">Send the basics and we'll follow up to set up a site visit, or call <a href={business.phoneHref}>{business.phone}</a> or {business.contact2.name} at <a href={business.contact2.phoneHref}>{business.contact2.phone}</a>.</p>
         <p class="near">Also serving: {others.map((o, i) => <><a href={`/areas/${o.slug}/`}>{o.name}</a>{i < others.length - 1 ? ', ' : ''}</>)}</p>
       </div>
       <div class="rv"><EstimateForm city={c.name} /></div>

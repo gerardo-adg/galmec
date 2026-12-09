@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { business, photos } from '../data/site';
-interface Props { title?: string; text?: string }
-const { title = 'Ready to talk about your concrete project?', text = 'Tell us what you need and where it is. We will set up a time to look at the site and go over options.' } = Astro.props;
+interface Props { title?: string; text?: string; cta?: string }
+const { title = 'Ready to talk about your concrete project?', text = 'Tell us what you need and where it is. We will set up a time to look at the site and go over options.', cta } = Astro.props;
 ---
 <section class="cta">
   <Image src={photos.driveway} alt="" widths={[800, 1400]} sizes="100vw" class="bg" loading="lazy" />
@@ -12,7 +12,7 @@ const { title = 'Ready to talk about your concrete project?', text = 'Tell us wh
       <p>{text}</p>
     </div>
     <div class="row">
-      <a class="btn w" href="/contact/">Get an estimate</a>
+      <a class="btn w" href={cta || '/contact/'}>Get an estimate</a>
       <a class="btn o" href={business.phoneHref}>Call {business.phone}</a>
     </div>
   </div>

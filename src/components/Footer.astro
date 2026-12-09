@@ -11,6 +11,7 @@ const year = new Date().getFullYear();
       <p>Concrete contractor serving {business.serviceArea}.</p>
       <p class="contact">
         <a href={business.phoneHref}>{business.phone}</a><br />
+        <a href={business.contact2.phoneHref}>{business.contact2.name}: {business.contact2.phone}</a><br />
         <a href={`mailto:${business.email}`}>{business.email}</a>
       </p>
       <p class="lic">{business.licenseClass}<br />CSLB Lic. #{business.license} · <a href={business.cslbUrl} rel="noopener">Verify</a></p>

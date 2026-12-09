@@ -35,7 +35,7 @@ const schema = [
 ];
 ---
 <Base title={`${s.title} | Galmec Engineering`} description={s.description} ogImage={s.img} schema={schema}>
-  <PageHero img={s.img} alt={s.imgAlt} eyebrow={s.primary ? 'Concrete services' : 'Site work & paving'} title={s.h1} lede={s.short} crumbs={[['Services', '/services/'], [s.name, `/${s.slug}/`]]} />
+  <PageHero img={s.img} alt={s.imgAlt} eyebrow={s.primary ? 'Concrete services' : 'Site work & paving'} title={s.h1} lede={s.short} crumbs={[['Services', '/services/'], [s.name, `/${s.slug}/`]]} cta={`/contact/?service=${s.slug}`} />
 
   <section class="band">
     <div class="wrap sv">
@@ -49,7 +49,7 @@ const schema = [
         <div class="box">
           <h2>Get a {s.name.toLowerCase()} estimate</h2>
           <p>Tell us where the project is and what you need. We'll set up a site visit.</p>
-          <a class="btn p" href="/contact/">Request an estimate</a>
+          <a class="btn p" href={`/contact/?service=${s.slug}`}>Request an estimate</a>
           <a class="tel" href={business.phoneHref}>or call {business.phone}</a>
           <p class="lic">CA Class A Lic. #{business.license}</p>
         </div>
@@ -84,7 +84,7 @@ const schema = [
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBand cta={`/contact/?service=${s.slug}`} />
 </Base>
 <style>
   .sv{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
