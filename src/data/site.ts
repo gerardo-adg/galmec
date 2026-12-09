@@ -21,6 +21,9 @@ export const business = {
   licenseClass: 'California General Engineering Contractor – Class A',
   cslbUrl: 'https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/CheckLicense.aspx',
   serviceArea: 'Sacramento and surrounding areas throughout Northern California',
+  street: '9672 Gavern Lane',
+  zip: '95829',
+  sameAs: ['https://www.yelp.com/biz/galmec-engineering-sacramento', 'https://www.instagram.com/galmecengineering/'],
   contact2: { name: 'Miguel Galan', phone: '(916) 882-7606', phoneHref: 'tel:+19168827606', phoneE164: '+1-916-882-7606' },
 };
 

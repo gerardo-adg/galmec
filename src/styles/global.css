@@ -1,8 +1,12 @@
+/* Metric-matched fallbacks: text keeps the same size while the web fonts load, so there is no visible jump */
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Liberation Sans');font-weight:100 500;size-adjust:107.08%;ascent-override:90.47%;descent-override:22.53%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');font-weight:600 900;size-adjust:102.71%;ascent-override:94.32%;descent-override:23.49%;line-gap-override:0%}
+@font-face{font-family:'Saira Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:99.75%;ascent-override:113.78%;descent-override:44.01%;line-gap-override:0%}
 :root{
   --ink:#0e1116;--mute:#5a6370;--line:#e2e5ea;--bg:#ffffff;--soft:#f3f4f6;
   --dark:#0a0d11;--dark2:#12161c;--dline:#232a33;--steel:#c9ced6;--dmute:#9aa4b1;
   --blue:#1f6bff;--blue-d:#1556d6;
-  --head:'Saira','Arial',sans-serif;--body:'Inter',system-ui,sans-serif;
+  --head:'Saira','Saira Fallback',Arial,sans-serif;--body:'Inter','Inter Fallback',Arial,sans-serif;
   --wrap:1240px;--r:6px;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}

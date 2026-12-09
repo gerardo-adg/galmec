@@ -15,6 +15,14 @@ const year = new Date().getFullYear();
         <a href={`mailto:${business.email}`}>{business.email}</a>
       </p>
       <p class="lic">{business.licenseClass}<br />CSLB Lic. #{business.license} · <a href={business.cslbUrl} rel="noopener">Verify</a></p>
+      <ul class="social" aria-label="Galmec Engineering online">
+        <li><a href={business.sameAs.find((u) => u.includes('instagram'))} rel="noopener" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+          Instagram</a></li>
+        <li><a href={business.sameAs.find((u) => u.includes('yelp'))} rel="noopener" target="_blank">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          Yelp reviews</a></li>
+      </ul>
     </div>
     <div>
       <h2>Services</h2>
@@ -48,6 +56,10 @@ const year = new Date().getFullYear();
   a{text-decoration:none}a:hover{color:#fff}
   .contact a{color:#fff;font-weight:600}
   .lic{font-size:14px}.lic a{color:#6d9dff}
+  .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .social a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--dline);border-radius:999px;color:#fff;font-weight:500;font-size:14px;transition:border-color .2s,background .2s}
+  .social a:hover{border-color:#6d9dff;background:rgba(109,157,255,.08)}
+  .social svg{color:#6d9dff}
   .legal{display:grid;gap:8px;border-top:1px solid var(--dline);margin-top:48px;padding-top:24px;font-size:13px}
   @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}.brand{grid-column:1/-1}}
   @media (max-width:520px){.grid{grid-template-columns:1fr}}

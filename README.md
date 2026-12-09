@@ -40,7 +40,7 @@ Nearly all content lives in **`src/data/site.ts`**: business info, services (wit
 
 ## Before launch
 
-1. **Domain:** set `SITE` in `astro.config.mjs` (or the `SITE_URL` env var), and update the sitemap line in `public/robots.txt`. `www.galmecengineering.com` is a placeholder.
+1. **Domain:** set `SITE` in `astro.config.mjs` (or the `SITE_URL` env var), and update the sitemap line in `public/robots.txt`. The live domain is `www.galmec.org`.
 2. **Form:** the estimate form is set up for Netlify Forms (`data-netlify`, honeypot, AJAX submit). On another host, point the form at a form service such as Formspree and update the `fetch` in `src/components/EstimateForm.astro`.
 3. **Cities:** confirm the city list with the client. City pages share a template, so adding a real local project or photo to each makes them stronger.
 4. **Photos:** swap the AI placeholders for real job photos.
